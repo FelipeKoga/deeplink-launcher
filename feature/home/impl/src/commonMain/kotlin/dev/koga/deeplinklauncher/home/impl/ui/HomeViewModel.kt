@@ -150,7 +150,8 @@ class HomeViewModel(
     }
 
     private fun launchDeepLink() = viewModelScope.launch {
-        val link = uiState.value.deepLinkInputState.text
+        // Read the source of truth, not the derived uiState: it may not have recomputed yet.
+        val link = launchInput.value
 
         val deepLink = deepLinkRepository.getDeepLinkByLink(link)
 

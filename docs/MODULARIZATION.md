@@ -13,6 +13,8 @@ This document defines how the DeepLink Launcher codebase is organized at the Gra
 | Feature UI (optional) | `:feature:<name>:ui-component` | Reusable Compose widgets shared across features |
 | Library | `:library:<name>:api\|impl` | External integrations (device-bridge, purchase) |
 | Core | `:core:*` | Shared infrastructure (design system, navigation, database, etc.) |
+| Reflex runtime | `:core:reflex` | Introspection contract (`IntrospectionNode`, `ReflexNodeFactory`) and the headless session. No Compose UI |
+| Tools | `:tools:reflex-cli` | Headless app for agents and behavior tests (see `.claude/skills/reflex-cli`). Never depends on UI |
 
 ## api vs impl
 
@@ -142,6 +144,15 @@ dev.koga.deeplinklauncher.<feature>.impl
 | home | route entry point | home screen, tabs, onboarding | — |
 | settings | route entry point | theme, delete data, products, licenses | — |
 | data-transfer | import/export use cases, route | import/export screens | — |
+
+## Reflex (headless introspection)
+
+Every screen should be drivable without a device. A feature impl makes a screen visible to the
+Reflex CLI by contributing a `ReflexNodeFactory` from its `jvmMain` DI module; the node lives in the
+impl, next to the ViewModel. Platform edges that a headless host must replace are Koin-bound
+interfaces (e.g. `ClipboardReader` in `:core:platform`, `DeviceBridge`), and storage has in-memory
+overrides (`inMemoryDatabaseModule`, `temporaryPreferencesModule`). Rationale and roadmap:
+`docs/reviews/2026-11-07-reflex-study.md` and `docs/reviews/2026-11-07-reflex-modularization-at-scale.md`.
 
 ## Future improvements
 

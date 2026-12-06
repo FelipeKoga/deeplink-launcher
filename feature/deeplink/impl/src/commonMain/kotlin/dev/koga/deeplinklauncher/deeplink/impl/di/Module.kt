@@ -14,6 +14,7 @@ import dev.koga.deeplinklauncher.deeplink.impl.data.repository.DeepLinkRepositor
 import dev.koga.deeplinklauncher.deeplink.impl.data.repository.FolderRepositoryImpl
 import dev.koga.deeplinklauncher.deeplink.impl.domain.usecase.DuplicateDeepLinkImpl
 import dev.koga.deeplinklauncher.deeplink.impl.domain.usecase.GetAutoSuggestionLinksImpl
+import dev.koga.deeplinklauncher.deeplink.impl.domain.usecase.GetDeepLinkFromClipboard
 import dev.koga.deeplinklauncher.deeplink.impl.domain.usecase.GetDeepLinksAndFolderStreamImpl
 import dev.koga.deeplinklauncher.deeplink.impl.domain.usecase.LinkDeepLinkToFolderImpl
 import dev.koga.deeplinklauncher.deeplink.impl.ui.addfolder.AddFolderViewModel
@@ -22,6 +23,7 @@ import dev.koga.deeplinklauncher.deeplink.impl.ui.folderdetails.FolderDetailsVie
 import dev.koga.deeplinklauncher.deeplink.impl.ui.linkdeeplinkforfolder.LinkDeepLinkForFolderViewModel
 import dev.koga.deeplinklauncher.deeplink.impl.ui.navigation.DeepLinkNavigationGraph
 import dev.koga.deeplinklauncher.navigation.NavigationGraph
+import dev.koga.deeplinklauncher.platform.clipboardModule
 import org.koin.core.module.Module
 import org.koin.core.module.dsl.singleOf
 import org.koin.core.module.dsl.viewModelOf
@@ -37,6 +39,7 @@ public val deepLinkModule: Module = module {
     singleOf(::LinkDeepLinkToFolderImpl) bind LinkDeepLinkToFolder::class
     singleOf(::EnrichDeepLinksForListImpl) bind EnrichDeepLinksForList::class
     singleOf(::EnrichDeepLinkForDetailsImpl) bind EnrichDeepLinkForDetails::class
+    singleOf(::GetDeepLinkFromClipboard)
 
     viewModelOf(::DeepLinkDetailsViewModel)
     viewModelOf(::FolderDetailsViewModel)
@@ -44,7 +47,7 @@ public val deepLinkModule: Module = module {
     viewModelOf(::AddFolderViewModel)
     singleOf(::DeepLinkNavigationGraph) bind NavigationGraph::class
 
-    includes(platformModule)
+    includes(platformModule, clipboardModule)
 }
 
 internal expect val platformModule: Module

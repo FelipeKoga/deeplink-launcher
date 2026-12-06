@@ -48,6 +48,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.receiveAsFlow
@@ -161,7 +162,22 @@ internal class DeepLinkDetailsViewModel(
         ),
     )
 
+    // Actions are queued until the real deeplink is loaded: before that, `deepLink.value` is the
+    // DeepLink.empty placeholder and any write would persist a phantom row (id = "").
+    private val actions = Channel<DeepLinkDetailsAction>(Channel.UNLIMITED)
+
+    init {
+        viewModelScope.launch {
+            deepLink.first { it !== DeepLink.empty }
+            for (action in actions) handle(action)
+        }
+    }
+
     fun onAction(action: DeepLinkDetailsAction) {
+        actions.trySend(action)
+    }
+
+    private fun handle(action: DeepLinkDetailsAction) {
         when (action) {
             is EditAction -> onEditAction(action)
             is LaunchAction -> onLaunchAction(action)

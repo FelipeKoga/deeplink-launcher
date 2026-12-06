@@ -51,6 +51,8 @@ include(
     ":core:coroutines",
     ":core:ui",
     ":core:ui-event",
+    ":core:reflex",
     ":shared",
-    ":baselineprofile"
+    ":baselineprofile",
+    ":tools:reflex-cli"
 )

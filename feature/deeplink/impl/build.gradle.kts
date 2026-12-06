@@ -42,6 +42,7 @@ kotlin {
         }
 
         jvmMain.dependencies {
+            implementation(projects.core.reflex)
             implementation(projects.library.deviceBridge.api)
         }
     }

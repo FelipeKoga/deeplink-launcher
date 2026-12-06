@@ -12,7 +12,6 @@ import dev.koga.deeplinklauncher.deeplink.api.domain.usecase.ShareDeepLink
 import dev.koga.deeplinklauncher.deeplink.api.domain.usecase.ValidateDeepLink
 import dev.koga.deeplinklauncher.deeplink.impl.domain.manager.DeepLinkTargetStateManagerImpl
 import dev.koga.deeplinklauncher.deeplink.impl.domain.usecase.AddDeepLinkToShortcutsImpl
-import dev.koga.deeplinklauncher.deeplink.impl.domain.usecase.GetDeepLinkFromClipboard
 import dev.koga.deeplinklauncher.deeplink.impl.domain.usecase.GetDeepLinkHandlerIconImpl
 import dev.koga.deeplinklauncher.deeplink.impl.domain.usecase.GetDeepLinkHandlerInfoImpl
 import dev.koga.deeplinklauncher.deeplink.impl.domain.usecase.GetDeepLinkHandlersImpl
@@ -21,6 +20,8 @@ import dev.koga.deeplinklauncher.deeplink.impl.domain.usecase.LaunchDeepLinkImpl
 import dev.koga.deeplinklauncher.deeplink.impl.domain.usecase.PinDeepLinkToHomeScreenImpl
 import dev.koga.deeplinklauncher.deeplink.impl.domain.usecase.ShareDeepLinkImpl
 import dev.koga.deeplinklauncher.deeplink.impl.domain.usecase.ValidateDeepLinkImpl
+import dev.koga.deeplinklauncher.deeplink.impl.reflex.DeepLinkReflexNodeFactory
+import dev.koga.deeplinklauncher.reflex.ReflexNodeFactory
 import kotlinx.coroutines.Dispatchers
 import org.koin.core.module.Module
 import org.koin.core.module.dsl.singleOf
@@ -28,6 +29,7 @@ import org.koin.dsl.bind
 import org.koin.dsl.module
 
 internal actual val platformModule: Module = module {
+    single { DeepLinkReflexNodeFactory() } bind ReflexNodeFactory::class
     singleOf(::GetDeepLinkMetadataImpl) bind GetDeepLinkMetadata::class
     singleOf(::GetDeepLinkHandlerInfoImpl) bind GetDeepLinkHandlerInfo::class
     singleOf(::GetDeepLinkHandlerIconImpl) bind GetDeepLinkHandlerIcon::class
@@ -37,7 +39,6 @@ internal actual val platformModule: Module = module {
     singleOf(::ShareDeepLinkImpl) bind ShareDeepLink::class
     singleOf(::PinDeepLinkToHomeScreenImpl) bind PinDeepLinkToHomeScreen::class
     singleOf(::AddDeepLinkToShortcutsImpl) bind AddDeepLinkToShortcuts::class
-    singleOf(::GetDeepLinkFromClipboard)
 
     single {
         DeepLinkTargetStateManagerImpl(
