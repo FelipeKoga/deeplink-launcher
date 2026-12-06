@@ -52,5 +52,6 @@ include(
     ":core:ui",
     ":core:ui-event",
     ":shared",
-    ":baselineprofile"
+    ":baselineprofile",
+    ":tools:reflex-spike"
 )
